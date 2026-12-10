@@ -7,6 +7,8 @@ import android.os.Bundle
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.example.intentdialog.databinding.ActivityMainBinding
+import android.content.ActivityNotFoundException
+import android.widget.Toast
 
 class MainActivity : AppCompatActivity() {
 
@@ -86,6 +88,40 @@ class MainActivity : AppCompatActivity() {
             // Intent.createChooser zajistí, že se uživateli vždy zobrazí výběr aplikací
             val chooser = Intent.createChooser(sendIntent, "Sdílet zprávu přes:")
             startActivity(chooser)
+        }
+        // ------------------------------------------------------------------
+        // 4. ROZŠÍŘENÍ: OTEVŘENÍ MAPY (geo:0,0?q=...)
+        // ------------------------------------------------------------------
+        binding.btnMap.setOnClickListener {
+            val place = "Liberec"
+
+            // geo:0,0?q=... říká mapové aplikaci, co má vyhledat a zobrazit.
+            // Uri.encode ošetří mezery a diakritiku v názvu místa.
+            val mapIntent = Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0?q=${Uri.encode(place)}"))
+
+            try {
+                startActivity(mapIntent)
+            } catch (e: ActivityNotFoundException) {
+                // Např. na emulátoru bez mapové aplikace
+                Toast.makeText(this, "Není nainstalována žádná mapová aplikace", Toast.LENGTH_SHORT).show()
+            }
+        }
+
+        // ------------------------------------------------------------------
+        // 5. ROZŠÍŘENÍ: ODESLÁNÍ E-MAILU S PŘEDVYPLNĚNÝM PŘEDMĚTEM
+        // ------------------------------------------------------------------
+        binding.btnEmail.setOnClickListener {
+            // ACTION_SENDTO + mailto: zajistí, že se nabídnou jen e-mailové klienty
+            val emailIntent = Intent(Intent.ACTION_SENDTO).apply {
+                data = Uri.parse("mailto:nekdo@example.com")
+                putExtra(Intent.EXTRA_SUBJECT, "Zpráva z mé Android aplikace")
+            }
+
+            try {
+                startActivity(emailIntent)
+            } catch (e: ActivityNotFoundException) {
+                Toast.makeText(this, "Není nainstalován žádný e-mailový klient", Toast.LENGTH_SHORT).show()
+            }
         }
     }
 }
