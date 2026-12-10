@@ -15,6 +15,13 @@
         android:layout_marginTop="32dp" />
 
     <Button
+        android:id="@+id/buttonDeadline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Vybrat termín"
+        android:layout_marginTop="12dp" />
+
+    <Button
         android:id="@+id/buttonAdd"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

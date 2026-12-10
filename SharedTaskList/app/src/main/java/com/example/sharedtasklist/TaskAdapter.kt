@@ -1,6 +1,9 @@
 package com.example.sharedtasklist
 
 import androidx.recyclerview.widget.RecyclerView
+import android.view.View
+import java.text.SimpleDateFormat
+import java.util.Locale
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import com.example.sharedtasklist.databinding.ItemTaskBinding
@@ -30,7 +33,18 @@ class TaskAdapter(
         val task = tasks[position]
 
         // Nastaví text úkolu
+        // Nastaví text úkolu
         holder.binding.textTitle.text = task.title
+
+// Zobrazení termínu: pokud je 0, termín nebyl zadán, takže řádek skryjeme
+        if (task.deadline == 0L) {
+            holder.binding.textDeadline.visibility = View.GONE
+        } else {
+            // Převod milisekund na čitelné datum, např. "10. 12. 2026"
+            val format = SimpleDateFormat("d. M. yyyy", Locale("cs", "CZ"))
+            holder.binding.textDeadline.text = "Termín: ${format.format(task.deadline)}"
+            holder.binding.textDeadline.visibility = View.VISIBLE
+        }
 
         // 1. Nejprve odpojíme starý listener, aby se nespustil při programové změně
         holder.binding.checkCompleted.setOnCheckedChangeListener(null)
